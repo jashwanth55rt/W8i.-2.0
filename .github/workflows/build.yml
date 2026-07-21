@@ -32,6 +32,13 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+          cache-read-only: false
+          validate-wrappers: false
+
       - name: Add Android & Sync
         run: |
           npx cap add android || true
